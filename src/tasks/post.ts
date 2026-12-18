@@ -54,7 +54,7 @@ export function postQuest(runTasks: string[]): Quest {
         name: "Duplicate",
         after: runTasks,
         ready: () => have(args.duplicate),
-        completed: () => get("lastDMTDuplication") === myAscensions(),
+        completed: () => get("lastDMTDuplication") === myAscensions() || myAdventures() === 0,
         prepare: () => set("choiceAdventure1125", `1&iid=${toInt(args.duplicate)}`),
         do: $location`The Deep Machine Tunnels`,
         post: () => {
